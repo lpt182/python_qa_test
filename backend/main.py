@@ -59,7 +59,7 @@ class PurchaseResponse(BaseModel):
 #API endpoints
 
 @app.get("/status")
-def health() -> Dict[str, str]:
+def status() -> Dict[str, str]:
     """Проверка работоспособности сервера"""
     return {"status": "ok"}
 

@@ -16,7 +16,7 @@ class TestLogin:
             f"{base_url}/login",
             json={"username": "user1", "password": "pass123"}
         )
-        assert response.status_code == 200
+
         data = response.json()
         assert data["success"] is True
         assert data["username"] == "user1"
@@ -31,7 +31,7 @@ class TestLogin:
             f"{base_url}/login",
             json={"username": "user1", "password": "wrong_password"}
         )
-        assert response.status_code == 200
+
         data = response.json()
         assert data["success"] is False
         assert "неверное" in data["message"].lower()

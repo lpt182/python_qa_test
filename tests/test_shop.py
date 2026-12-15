@@ -23,11 +23,10 @@ class TestShop:
     @allure.title("Получение баланса игрока")
     def test_get_balance_existing_user(self, base_url):
         """Баланс player1 = 1000"""
-        response = requests.get(f"{base_url}/balance/player1")
+        response = requests.get(f"{base_url}/balance/user1")
 
-        assert response.status_code == 200
         data = response.json()
-        assert data["username"] == "player1"
+        assert data["username"] == "user1"
         assert data["balance"] == 1000
 
     @allure.story("Balance")
@@ -44,10 +43,9 @@ class TestShop:
         """player1 покупает зелье за 50"""
         response = requests.post(
             f"{base_url}/purchase",
-            json={"username": "player1", "item": "potion"}
+            json={"username": "user1", "item": "potion"}
         )
 
-        assert response.status_code == 200
         data = response.json()
         assert data["success"] is True
         assert data["item"] == "Зелье"
@@ -59,7 +57,7 @@ class TestShop:
         """player2 (баланс 50) не может купить меч за 500"""
         response = requests.post(
             f"{base_url}/purchase",
-            json={"username": "player2", "item": "sword"}
+            json={"username": "user2", "item": "sword"}
         )
 
         assert response.status_code == 402

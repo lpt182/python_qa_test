@@ -1,0 +1,8 @@
+"BROKEN","EPIC","FAILED","FEATURE","PASSED","SKIPPED","STORY","UNKNOWN"
+"1","Test API Shop","0","Shop","0","0","Connection error","0"
+"2","Test API Shop","0","Shop","0","0","Balance","0"
+"1","Test API Login","0","Login","0","0","Successful login","0"
+"1","Test API Shop","0","Shop","0","0","Players list","0"
+"2","Test API Shop","0","Shop","0","0","Purchase","0"
+"1","Test API Login","0","Login","0","0","Failed login","0"
+"1","Test API Login","0","Login","0","0","Validation","0"
